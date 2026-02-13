@@ -1,5 +1,9 @@
 # Super Exchange - Cryptocurrency Trading System
 
+**English** | [中文](README.zh-CN.md)
+
+![UI Preview](docs/ui-view.jpg)
+
 A large-scale online cryptocurrency trading system with user registration, real-time market data, order placement, and asset management.
 
 ## Tech Stack
@@ -174,6 +178,3 @@ go build -o bin/server ./cmd/main.go
 ## License
 
 MIT
-
----
-**English** | [中文](README.zh-CN.md)

@@ -1,5 +1,9 @@
 # Super Exchange - 加密货币在线交易系统
 
+**[English](README.md)** | **中文**
+
+![UI 预览](docs/ui-view.jpg)
+
 大型在线加密货币交易系统，支持用户注册登录、实时行情查看、交易下单、资产管理等功能。
 
 ## 技术栈
@@ -38,7 +42,7 @@ super-system/
 │       ├── config/         # 配置
 │       ├── handler/        # HTTP 处理
 │       ├── service/        # 业务逻辑
-│       ├── repository/      # 数据访问
+│       ├── repository/     # 数据访问
 │       ├── model/          # 数据模型
 │       └── middleware/     # 中间件
 │
@@ -138,7 +142,7 @@ GIN_MODE=debug             # 运行模式
 DB_HOST=localhost          # 数据库地址
 DB_PORT=5432              # 数据库端口
 DB_USER=yangsonhung       # 数据库用户
-DB_PASSWORD=              # 数据库密码
+DB_PASSWORD=               # 数据库密码
 DB_NAME=trading           # 数据库名称
 DB_SSLMODE=disable        # SSL 模式
 REDIS_HOST=localhost      # Redis 地址
@@ -174,6 +178,3 @@ go build -o bin/server ./cmd/main.go
 ## License
 
 MIT
-
----
-**[English](README.md)** | **中文**
