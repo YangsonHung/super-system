@@ -1,97 +1,97 @@
-# Super Exchange - 加密货币在线交易系统
+# Super Exchange - Cryptocurrency Trading System
 
-大型在线加密货币交易系统，支持用户注册登录、实时行情查看、交易下单、资产管理等功能。
+A large-scale online cryptocurrency trading system with user registration, real-time market data, order placement, and asset management.
 
-## 技术栈
+## Tech Stack
 
-### 前端
-- **Vite** - 构建工具
-- **React 19** - UI 框架
-- **TypeScript** - 类型安全
-- **pnpm** - 包管理器
-- **Zustand** - 状态管理
-- **React Router** - 路由管理
+### Frontend
+- **Vite** - Build tool
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **pnpm** - Package manager
+- **Zustand** - State management
+- **React Router** - Routing
 
-### 后端
-- **Go** - 编程语言
-- **Gin** - Web 框架
-- **GORM** - ORM 框架
-- **PostgreSQL** - 数据库
-- **JWT** - 用户认证
+### Backend
+- **Go** - Programming language
+- **Gin** - Web framework
+- **GORM** - ORM framework
+- **PostgreSQL** - Database
+- **JWT** - Authentication
 
-## 项目结构
+## Project Structure
 
 ```
 super-system/
-├── frontend/                 # 前端项目
+├── frontend/                 # Frontend project
 │   ├── src/
-│   │   ├── api/            # API 请求
-│   │   ├── pages/          # 页面组件
-│   │   ├── stores/         # 状态管理
-│   │   ├── types/          # 类型定义
-│   │   └── utils/          # 工具函数
-│   └── dist/               # 构建产物
+│   │   ├── api/            # API requests
+│   │   ├── pages/          # Page components
+│   │   ├── stores/         # State management
+│   │   ├── types/          # Type definitions
+│   │   └── utils/          # Utilities
+│   └── dist/               # Build output
 │
-├── backend/                 # 后端项目
-│   ├── cmd/                # 入口文件
+├── backend/                 # Backend project
+│   ├── cmd/                # Entry point
 │   └── internal/
-│       ├── config/         # 配置
-│       ├── handler/        # HTTP 处理
-│       ├── service/        # 业务逻辑
-│       ├── repository/     # 数据访问
-│       ├── model/          # 数据模型
-│       └── middleware/     # 中间件
+│       ├── config/         # Configuration
+│       ├── handler/        # HTTP handlers
+│       ├── service/        # Business logic
+│       ├── repository/     # Data access
+│       ├── model/          # Data models
+│       └── middleware/     # Middleware
 │
-└── docs/                   # 文档
-    └── database.sql        # 数据库表结构
+└── docs/                   # Documentation
+    └── database.sql        # Database schema
 ```
 
-## 功能特性
+## Features
 
-- [x] 用户注册 / 登录 (JWT 认证)
-- [x] 实时行情展示
-- [x] K线数据查询
-- [x] 限价/市价下单
-- [x] 订单撤销
-- [x] 资产管理 (余额查询)
-- [x] 订单历史记录
+- [x] User Registration / Login (JWT)
+- [x] Real-time market data
+- [x] K-line chart data
+- [x] Limit/Market orders
+- [x] Order cancellation
+- [x] Asset management (balance)
+- [x] Order history
 
-## 快速开始
+## Quick Start
 
-### 前置要求
+### Prerequisites
 
 - Node.js 18+
 - Go 1.21+
 - PostgreSQL 14+
 - pnpm
 
-### 1. 克隆项目
+### 1. Clone the Project
 
 ```bash
 git clone <repository-url>
 cd super-system
 ```
 
-### 2. 启动 PostgreSQL
+### 2. Start PostgreSQL
 
 ```bash
-# 创建数据库
+# Create database
 createdb trading
 
-# 导入表结构
+# Initialize schema
 psql -d trading -f docs/database.sql
 ```
 
-### 3. 启动后端
+### 3. Start Backend
 
 ```bash
 cd backend
 go run ./cmd/main.go
 ```
 
-服务将在 http://localhost:8080 启动
+Server runs at http://localhost:8080
 
-### 4. 启动前端
+### 4. Start Frontend
 
 ```bash
 cd frontend
@@ -99,73 +99,73 @@ pnpm install
 pnpm dev
 ```
 
-访问 http://localhost:5173
+Access at http://localhost:5173
 
-## API 接口
+## API Endpoints
 
-### 认证模块
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| POST | /api/v1/auth/register | 用户注册 |
-| POST | /api/v1/auth/login | 用户登录 |
+### Authentication
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /api/v1/auth/register | User registration |
+| POST | /api/v1/auth/login | User login |
 
-### 市场模块
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| GET | /api/v1/market/tickers | 所有交易对行情 |
-| GET | /api/v1/market/ticker/:symbol | 单个交易对行情 |
-| GET | /api/v1/market/kline | K线数据 |
+### Market
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | /api/v1/market/tickers | All tickers |
+| GET | /api/v1/market/ticker/:symbol | Single ticker |
+| GET | /api/v1/market/kline | K-line data |
 
-### 交易模块 (需认证)
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| POST | /api/v1/trade/order | 下单 |
-| POST | /api/v1/trade/cancel/:id | 撤单 |
-| GET | /api/v1/trade/orders | 订单列表 |
+### Trading (Authenticated)
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /api/v1/trade/order | Place order |
+| POST | /api/v1/trade/cancel/:id | Cancel order |
+| GET | /api/v1/trade/orders | Order list |
 
-### 资产模块 (需认证)
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| GET | /api/v1/asset/balance | 余额列表 |
-| GET | /api/v1/asset/balance/:currency | 单币种余额 |
+### Assets (Authenticated)
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | /api/v1/asset/balance | Balance list |
+| GET | /api/v1/asset/balance/:currency | Single balance |
 
-## 环境变量
+## Environment Variables
 
-### 后端
+### Backend
 ```bash
-SERVER_PORT=8080           # 服务端口
-GIN_MODE=debug             # 运行模式
-DB_HOST=localhost         # 数据库地址
-DB_PORT=5432              # 数据库端口
-DB_USER=yangsonhung       # 数据库用户
-DB_PASSWORD=              # 数据库密码
-DB_NAME=trading           # 数据库名称
-DB_SSLMODE=disable        # SSL 模式
-REDIS_HOST=localhost      # Redis 地址
-REDIS_PORT=6379           # Redis 端口
-JWT_SECRET=your-secret    # JWT 密钥
+SERVER_PORT=8080           # Server port
+GIN_MODE=debug             # Run mode
+DB_HOST=localhost         # Database host
+DB_PORT=5432              # Database port
+DB_USER=yangsonhung       # Database user
+DB_PASSWORD=              # Database password
+DB_NAME=trading          # Database name
+DB_SSLMODE=disable        # SSL mode
+REDIS_HOST=localhost      # Redis host
+REDIS_PORT=6379          # Redis port
+JWT_SECRET=your-secret   # JWT secret
 ```
 
-### 前端
+### Frontend
 ```bash
 VITE_API_BASE_URL=http://localhost:8080/api/v1
 ```
 
-## 默认交易对
+## Default Trading Pairs
 
 - BTC/USDT
 - ETH/USDT
 - SOL/USDT
 
-## 开发说明
+## Development
 
-### 构建前端
+### Build Frontend
 ```bash
 cd frontend
 pnpm build
 ```
 
-### 编译后端
+### Build Backend
 ```bash
 cd backend
 go build -o bin/server ./cmd/main.go
@@ -174,3 +174,6 @@ go build -o bin/server ./cmd/main.go
 ## License
 
 MIT
+
+---
+**English** | [中文](README.zh-CN.md)
